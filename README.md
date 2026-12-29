@@ -390,7 +390,6 @@ This project follows the [AI Hero](https://www.ai-hero.com/) crash course on bui
 - Type hints and Google-style docstrings
 - Pre-commit hooks: black, ruff, mypy, bandit, snyk, pip-audit
 - Hash-pinned dependencies (`requirements.lock`)
-- CodeRabbit CLI review on pre-push
 
 See `CLAUDE.md` for complete standards documentation.
 

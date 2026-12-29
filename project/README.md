@@ -144,7 +144,6 @@ Unlike `course/`, this folder applies full engineering standards:
 - ✅ Hash-pinned dependencies (`requirements.lock`)
 - ✅ Explicit error handling and input validation
 - ✅ Engineering-grade documentation
-- ✅ CodeRabbit CLI review on pre-push
 
 See `.pre-commit-config.yaml`, `pyproject.toml`, and `requirements.lock` for toolchain configuration.
 
@@ -156,7 +155,6 @@ See `.pre-commit-config.yaml`, `pyproject.toml`, and `requirements.lock` for too
 cd project/
 uv sync                                           # Install dependencies
 uv run pre-commit install                         # Install pre-commit hooks
-uv run pre-commit install --hook-type pre-push    # Install pre-push hooks
 ```
 
 **Code Quality Gates:**
@@ -166,7 +164,6 @@ This project has **automated quality gates** that run at different stages:
 | Stage | What Runs | When It Blocks |
 |-------|-----------|----------------|
 | **Pre-commit** | ruff, black, mypy, bandit, snyk, pip-audit | Before commit succeeds |
-| **Pre-push** | CodeRabbit CLI review | Before push completes |
 
 **Workflow:**
 
@@ -174,38 +171,12 @@ This project has **automated quality gates** that run at different stages:
 2. `git add` + `git commit`
    - Pre-commit hooks run automatically (ruff, black, mypy, bandit, snyk)
    - Fix any issues, commit succeeds ✅
-3. `git push`
-   - Pre-push hook runs CodeRabbit CLI review automatically
-   - Reviews uncommitted changes against project standards
-   - **Blocks push** if critical or major issues found ❌
-   - **Allows push** if no blocking issues ✅
 
-**CodeRabbit Review:**
-
-- Uses `cr --plain --config ../CLAUDE.md --type uncommitted`
-- Applies project engineering standards from CLAUDE.md
-- Critical/major findings = blocking (must fix before push)
-- Minor/nit findings = non-blocking (informational only)
-- Output saved to `/tmp/cr-output.txt` for review
-
-**Manual Review (optional):**
+**Run all hooks manually:**
 
 ```bash
-# Run CodeRabbit manually before committing
-cr --plain --config ../CLAUDE.md --type uncommitted
-
-# Run all pre-commit hooks manually
 uv run pre-commit run --all-files
 ```
-
-**Emergency Override (use sparingly):**
-
-If CodeRabbit is down or you need to push urgently:
-```bash
-git push --no-verify
-```
-
-⚠️ **Warning:** This bypasses code review. Run `cr --plain --config ../CLAUDE.md` manually after pushing.
 
 ### What You'll Learn
 
